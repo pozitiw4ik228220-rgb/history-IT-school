@@ -1,136 +1,927 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>История вычислительной техники и информатики</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="История вычислительной техники: от абака и механических машин до поколений ЭВМ."
+  >
+
+  <title>История вычислительной техники и информатики</title>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --text: #172033;
+      --muted: #64748b;
+      --accent: #4558e8;
+      --accent-dark: #3545c5;
+      --border: #e2e8f0;
+      --shadow: 0 12px 32px rgb(25 40 80 / 8%);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid #a5b4fc;
+      outline-offset: 3px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px max(20px, calc((100% - 1180px) / 2));
+      background: rgb(255 255 255 / 95%);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      flex: 0 0 auto;
+      padding: 8px 0;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      padding: 9px 12px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .nav-btn:hover {
+      background: #f1f3ff;
+      color: var(--accent);
+    }
+
+    .nav-btn.active {
+      border-color: #dfe3ff;
+      background: #eef0ff;
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+
+    main {
+      width: min(1180px, calc(100% - 40px));
+      min-height: 75vh;
+      margin: 32px auto 64px;
+    }
+
+    .tab-page[hidden] {
+      display: none;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 7vw, 76px);
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 85% 15%, rgb(255 255 255 / 25%), transparent 28%),
+        linear-gradient(135deg, #283cae, #6577f5);
+      box-shadow: var(--shadow);
+      color: #fff;
+    }
+
+    .hero h1 {
+      max-width: 800px;
+      margin: 0 0 18px;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.12;
+    }
+
+    .hero > p {
+      max-width: 760px;
+      margin: 0;
+      color: #edf0ff;
+      font-size: 1.1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      margin-top: 24px;
+      padding: 11px 18px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .hero .btn {
+      background: #fff;
+      color: var(--accent-dark);
+    }
+
+    .btn:hover {
+      filter: brightness(0.95);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 42px;
+    }
+
+    .stat {
+      padding: 14px;
+      border: 1px solid rgb(255 255 255 / 25%);
+      border-radius: 14px;
+      background: rgb(255 255 255 / 12%);
+      color: #edf0ff;
+    }
+
+    .stat b {
+      display: block;
+      margin-bottom: 4px;
+      color: #fff;
+      font-size: 1.8rem;
+    }
+
+    .section {
+      padding: clamp(22px, 4vw, 42px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .section h1,
+    .section h2 {
+      margin-top: 0;
+      line-height: 1.25;
+    }
+
+    .section h1,
+    .section h2 {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+    }
+
+    .desc {
+      max-width: 850px;
+      margin-top: -6px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+    }
+
+    .card h3 {
+      margin: 10px 0 8px;
+      line-height: 1.3;
+    }
+
+    .card p {
+      margin: 0;
+      color: #475569;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: #eef0ff;
+      color: var(--accent-dark);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .source-link {
+      align-self: flex-start;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .banner {
+      margin: 22px 0;
+      padding: 18px 20px;
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      background: #eef0ff;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 22px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 760px;
+      border-collapse: collapse;
+      background: #fff;
+    }
+
+    th,
+    td {
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f8f9ff;
+      color: #334155;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .next-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+
+    .scientist-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .scientist {
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: #fff;
+    }
+
+    .scientist h3 {
+      margin: 0 0 8px;
+    }
+
+    .scientist p {
+      margin: 0;
+      color: #475569;
+    }
+
+    .sources-list {
+      display: grid;
+      gap: 14px;
+      padding-left: 24px;
+    }
+
+    .sources-list li {
+      padding-left: 4px;
+    }
+
+    .sources-list a {
+      font-weight: 700;
+    }
+
+    .quiz-form {
+      display: grid;
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .question {
+      min-width: 0;
+      margin: 0;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    .question legend {
+      padding: 0 6px;
+      font-weight: 700;
+    }
+
+    .answer {
+      display: block;
+      margin: 9px 0;
+      color: #475569;
+      cursor: pointer;
+    }
+
+    .answer input {
+      margin-right: 8px;
+      accent-color: var(--accent);
+    }
+
+    .quiz-result {
+      min-height: 1.6em;
+      margin: 12px 0 0;
+      font-weight: 700;
+    }
+
+    .site-footer {
+      padding: 22px 20px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 760px) {
+      .site-header {
+        position: static;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav {
+        justify-content: flex-start;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid,
+      .scientist-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 460px) {
+      main {
+        width: min(100% - 24px, 1180px);
+        margin-top: 16px;
+      }
+
+      .nav-btn {
+        padding: 8px 9px;
+        font-size: 0.9rem;
+      }
+
+      .section {
+        padding: 20px 16px;
+      }
+
+      .stats {
+        gap: 8px;
+      }
+    }
+  </style>
 </head>
+
 <body>
+  <header class="site-header">
+    <button class="logo" type="button" data-tab="home">
+      HISTORY.IT • БИБЛИОТЕКА
+    </button>
 
-<header>
-  <div class="logo" onclick="openTab('home')">HISTORY.IT • БИБЛИОТЕКА</div>
-  <nav>
-    <button class="nav-btn active" data-tab="home" onclick="openTab('home')">Главная</button>
-    <button class="nav-btn" data-tab="pre" onclick="openTab('pre')">Доэлектронный этап</button>
-    <button class="nav-btn" data-tab="gen" onclick="openTab('gen')">Поколения ЭВМ</button>
-    <button class="nav-btn" data-tab="sci" onclick="openTab('sci')">Учёные</button>
-    <button class="nav-btn" data-tab="lib" onclick="openTab('lib')">Источники</button>
-    <button class="nav-btn" data-tab="quiz" onclick="openTab('quiz')">Тест</button>
-  </nav>
-</header>
+    <nav class="nav" aria-label="Основная навигация">
+      <button class="nav-btn active" type="button" data-tab="home"
+              aria-controls="home" aria-selected="true">
+        Главная
+      </button>
+      <button class="nav-btn" type="button" data-tab="pre"
+              aria-controls="pre" aria-selected="false">
+        Доэлектронный этап
+      </button>
+      <button class="nav-btn" type="button" data-tab="gen"
+              aria-controls="gen" aria-selected="false">
+        Поколения ЭВМ
+      </button>
+      <button class="nav-btn" type="button" data-tab="sci"
+              aria-controls="sci" aria-selected="false">
+        Учёные
+      </button>
+      <button class="nav-btn" type="button" data-tab="lib"
+              aria-controls="lib" aria-selected="false">
+        Источники
+      </button>
+      <button class="nav-btn" type="button" data-tab="quiz"
+              aria-controls="quiz" aria-selected="false">
+        Тест
+      </button>
+    </nav>
+  </header>
 
-<main>
-  <div id="home" class="tab-page active">
-    <div class="hero">
-      <h1>История вычислительной техники и информатики</h1>
-      <p>Цифровая мини-библиотека для 10 класса: путь развития технологий от древнего абака и механических арифмометров до микропроцессоров, нейросетей и квантовых систем.</p>
-      <button class="btn" onclick="openTab('pre')">Открыть библиотеку →</button>
-      <div class="stats">
-        <div class="stat"><b>4</b>этапа до ЭВМ</div>
-        <div class="stat"><b>5</b>поколений ЭВМ</div>
-        <div class="stat"><b>6</b>источников</div>
-        <div class="stat"><b>7</b>вопросов в тесте</div>
-      </div>
-    </div>
-  </div>
+  <main>
+    <section id="home" class="tab-page" aria-labelledby="home-title">
+      <div class="hero">
+        <h1 id="home-title">История вычислительной техники и информатики</h1>
+        <p>
+          Цифровая мини-библиотека для 10 класса: путь развития технологий
+          от древнего абака и механических устройств до микропроцессоров
+          и современных вычислительных систем.
+        </p>
 
-  <div id="pre" class="tab-page">
-    <section class="sec">
-      <h2>1. Доэлектронный этап развития средств вычисления</h2>
-      <p class="desc">От простейших ручных приспособлений до первых программируемых релейных машин.</p>
-      <div class="grid">
-        <div class="card">
-          <div><span class="tag">Древний мир — XVII в.</span><h3>Ручной этап: абак и счёты</h3><p>Первыми инструментами были пальцы, камешки и зарубки. Позже появились вавилонский абак, русские счёты и логарифмическая линейка (XVII в., на основе открытий Джона Непера).</p></div>
-          <a class="slink" href="https://xn----7sbikand4bbyfwe.xn--p1ai" target="_blank">Источник: Портал «Изучи интернет» ↗</a>
+        <button class="btn" type="button" data-tab="pre">
+          Открыть библиотеку →
+        </button>
+
+        <div class="stats" aria-label="Содержание сайта">
+          <div class="stat"><b>4</b>доэлектронных этапа</div>
+          <div class="stat"><b>5</b>условных поколений ЭВМ</div>
+          <div class="stat"><b>6</b>внешних источников</div>
+          <div class="stat"><b>7</b>вопросов в тесте</div>
         </div>
-        <div class="card">
-          <div><span class="tag">1642 — 1673 гг.</span><h3>Паскалина и арифмометр Лейбница</h3><p>В 1642 г. Блез Паскаль создал суммирующую машину на зубчатых колёсах. В 1673 г. Готфрид Лейбниц изобрёл арифмометр для всех 4 действий и описал двоичную систему.</p></div>
-          <a class="slink" href="https://yaklass.ru" target="_blank">Источник: Учебный курс ЯКласс ↗</a>
+      </div>
+    </section>
+
+    <section id="pre" class="tab-page" aria-labelledby="pre-title" hidden>
+      <div class="section">
+        <h1 id="pre-title">1. Доэлектронный этап развития средств вычисления</h1>
+        <p class="desc">
+          От простейших ручных приспособлений до первых программируемых
+          электромеханических машин.
+        </p>
+
+        <div class="grid">
+          <article class="card">
+            <div>
+              <span class="tag">Древний мир — XVII век</span>
+              <h3>Ручной этап: абак, счёты и линейка</h3>
+              <p>
+                Для счёта использовали пальцы, камешки и зарубки.
+                Позднее распространились абаки и счёты. В XVII веке
+                появились логарифмы и логарифмическая линейка, упростившие
+                вычисления.
+              </p>
+            </div>
+            <a class="source-link"
+               href="https://www.britannica.com/technology/abacus"
+               target="_blank" rel="noopener noreferrer">
+              Об абаке в Encyclopaedia Britannica ↗
+            </a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="tag">1642 — 1670-е годы</span>
+              <h3>Паскалина и машина Лейбница</h3>
+              <p>
+                В 1642 году Блез Паскаль создал механическую суммирующую
+                машину. Готфрид Лейбниц усовершенствовал механические
+                вычисления и разработал машину, способную выполнять
+                арифметические операции.
+              </p>
+            </div>
+            <a class="source-link"
+               href="https://www.britannica.com/technology/Pascaline"
+               target="_blank" rel="noopener noreferrer">
+              О Паскалине в Encyclopaedia Britannica ↗
+            </a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="tag">XIX век</span>
+              <h3>Аналитическая машина Бэббиджа</h3>
+              <p>
+                Чарльз Бэббидж разработал проект механической машины
+                с памятью, вычислительным устройством и управлением
+                с помощью перфокарт. Ада Лавлейс описала для неё
+                последовательность вычислений.
+              </p>
+            </div>
+            <a class="source-link"
+               href="https://www.sciencemuseum.org.uk/objects-and-stories/technology/charles-babbage-and-computer"
+               target="_blank" rel="noopener noreferrer">
+              Чарльз Бэббидж и компьютер ↗
+            </a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="tag">Конец XIX — первая половина XX века</span>
+              <h3>Электромеханические машины</h3>
+              <p>
+                Герман Холлерит применил табулятор для обработки данных
+                переписи населения США 1890 года. В 1941 году Конрад Цузе
+                построил Z3 — один из первых программируемых
+                электромеханических компьютеров.
+              </p>
+            </div>
+            <a class="source-link"
+               href="https://www.computerhistory.org/timeline/"
+               target="_blank" rel="noopener noreferrer">
+              Хронология истории компьютеров ↗
+            </a>
+          </article>
         </div>
-        <div class="card">
-          <div><span class="tag">1830-е гг.</span><h3>Аналитическая машина Бэббиджа</h3><p>Чарльз Бэббидж разработал проект механического компьютера с памятью («складом»), процессором («мельницей») и перфокартами. Первую программу написала Ада Лавлейс.</p></div>
-          <a class="slink" href="https://keldysh.ru" target="_blank">Источник: Препринт ИПМ РАН ↗</a>
-        </div>
-        <div class="card">
-          <div><span class="tag">1888 — 1944 гг.</span><h3>Электромеханический этап</h3><p>Табулятор Холлерита для переписи населения США (1888), первый программируемый релейный компьютер Z3 Конрада Цузе (1941) и американский «Марк-1» (1944).</p></div>
-          <a class="slink" href="https://prog-cpp.ru" target="_blank">Источник: Ресурс Prog-CPP ↗</a>
+
+        <div class="next-bar">
+          <button class="btn" type="button" data-tab="gen">
+            Далее: поколения ЭВМ →
+          </button>
         </div>
       </div>
-      <div class="next-bar"><button class="btn" onclick="openTab('gen')">Далее: Поколения ЭВМ →</button></div>
     </section>
-  </div>
-  <div id="gen" class="tab-page">
-    <section class="sec">
-      <h2>2. Эволюция электронных вычислительных машин</h2>
-      <p class="desc">Классификация ЭВМ по сменяющейся элементной базе.</p>
-      <div class="banner">Революция началась в 1940-х годах с переходом на электронику и внедрением архитектуры <strong>Джона фон Неймана</strong> (двоичное кодирование и хранение программы и данных в общей памяти). В 1946 г. в США заработал первый универсальный компьютер <strong>ENIAC</strong>.</div>
-      <div class="twrap">
-        <table>
-          <thead><tr><th>Поколение</th><th>Годы</th><th>Элементная база</th><th>Ключевые особенности</th><th>Примеры ЭВМ</th></tr></thead>
-          <tbody>
-            <tr><td><strong>I поколение</strong></td><td>1940-е – 1950-е</td><td>Вакуумные лампы</td><td>Огромные размеры (залы), высокое энергопотребление, машинные коды.</td><td>ENIAC, <strong>МЭСМ</strong> (СССР, 1950), БЭСМ-1</td></tr>
-            <tr><td><strong>II поколение</strong></td><td>Конец 1950-х – 1960-е</td><td>Транзисторы</td><td>Уменьшение габаритов, рост скорости, языки Fortran и Algol.</td><td>IBM 7090, БЭСМ-6, «Минск-22»</td></tr>
-            <tr><td><strong>III поколение</strong></td><td>Конец 1960-х – 1970-е</td><td>Интегральные схемы (ИС)</td><td>Многозадачность, появление ОС, мониторов и клавиатур.</td><td>IBM System/360, серия ЕС ЭВМ</td></tr>
-            <tr><td><strong>IV поколение</strong></td><td>С середины 1970-х по н. в.</td><td>БИС, СБИС, микропроцессоры</td><td>Персональные компьютеры (ПК), графический интерфейс, интернет.</td><td>Apple II, IBM PC, современные ПК</td></tr>
-            <tr><td><strong>V поколение</strong></td><td>Современность и перспективы</td><td>Нейрочипы, квантовые кубиты</td><td>Искусственный интеллект, машинное обучение, квантовые вычисления.</td><td>Суперкомпьютеры, ИИ-кластеры</td></tr>
-          </tbody>
-        </table>
+
+    <section id="gen" class="tab-page" aria-labelledby="gen-title" hidden>
+      <div class="section">
+        <h1 id="gen-title">2. Поколения электронных вычислительных машин</h1>
+        <p class="desc">
+          Ниже приведена распространённая учебная классификация по элементной
+          базе. Границы поколений условны и в разных источниках могут
+          различаться.
+        </p>
+
+        <div class="banner">
+          <strong>Важно:</strong> ENIAC был создан в 1940-х годах и представлен
+          публике в 1946 году. Его часто называют одним из первых электронных
+          универсальных компьютеров, однако это не был компьютер с хранимой
+          программой в современном смысле. Архитектура фон Неймана стала
+          основой многих последующих машин.
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Поколение</th>
+                <th>Примерный период</th>
+                <th>Элементная база</th>
+                <th>Основные особенности</th>
+                <th>Примеры</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Первое</td>
+                <td>1940-е — 1950-е годы</td>
+                <td>Электронные лампы</td>
+                <td>
+                  Большие размеры, высокое энергопотребление,
+                  программирование машинными кодами.
+                </td>
+                <td>ENIAC, UNIVAC I</td>
+              </tr>
+              <tr>
+                <td>Второе</td>
+                <td>1950-е — 1960-е годы</td>
+                <td>Транзисторы</td>
+                <td>
+                  Машины стали компактнее и надёжнее; получили развитие
+                  языки программирования высокого уровня.
+                </td>
+                <td>IBM 1401, БЭСМ-6</td>
+              </tr>
+              <tr>
+                <td>Третье</td>
+                <td>1960-е — 1970-е годы</td>
+                <td>Интегральные схемы</td>
+                <td>
+                  Повысились быстродействие и надёжность; получили
+                  распространение операционные системы.
+                </td>
+                <td>IBM System/360</td>
+              </tr>
+              <tr>
+                <td>Четвёртое</td>
+                <td>С 1970-х годов</td>
+                <td>Микропроцессоры и большие интегральные схемы</td>
+                <td>
+                  Появились персональные компьютеры, компактные устройства
+                  и массовые вычислительные системы.
+                </td>
+                <td>IBM PC, Apple Macintosh</td>
+              </tr>
+              <tr>
+                <td>Пятое</td>
+                <td>Современный этап; границы условны</td>
+                <td>
+                  Многоядерные процессоры, параллельные и специализированные
+                  системы
+                </td>
+                <td>
+                  Развиваются искусственный интеллект, облачные вычисления,
+                  робототехника и квантовые исследования.
+                </td>
+                <td>
+                  Современные суперкомпьютеры и системы машинного обучения
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="desc">
+          Деление на пять поколений — удобная учебная схема, а не строгая
+          универсальная классификация: современные компьютеры сочетают
+          технологии разных этапов.
+        </p>
+
+        <div class="next-bar">
+          <button class="btn" type="button" data-tab="sci">
+            Далее: учёные →
+          </button>
+        </div>
       </div>
-      <div class="banner">Подробнее классификация поколений разобрана в справочнике <a class="slink" href="https://younglinux.info" target="_blank">YoungLinux ↗</a> и на портале <a class="slink" href="https://prog-cpp.ru" target="_blank">Prog-CPP ↗</a>.</div>
-      <div class="next-bar"><button class="btn" onclick="openTab('sci')">Далее: Учёные и наука →</button></div>
     </section>
-  </div>
 
-  <div id="sci" class="tab-page">
-    <section class="sec">
-      <h2>3. Становление информатики и вклад отечественных учёных</h2>
-      <p class="desc">В школах СССР информатика появилась как отдельный предмет в 1985 году по инициативе академика А. П. Ершова.</p>
-      <div class="grid">
-        <div class="card"><div><span class="badge">Теория алгоритмов</span><h3>Алан Тьюринг и Клод Шеннон</h3><p>В 1930-х гг. Алан Тьюринг разработал абстрактную «машину Тьюринга», а Клод Шеннон в 1948 г. опубликовал математическую теорию информации.</p></div><a class="slink" href="https://sut.ru" target="_blank">Источник: История информатики (СПбГУТ) ↗</a></div>
-        <div class="card"><div><span class="badge">Отечественная школа (СССР)</span><h3>Сергей Алексеевич Лебедев</h3><p>Основоположник советского компьютеростроения. В 1950 г. создал <strong>МЭСМ</strong> — первую ЭВМ в СССР и континентальной Европе, а затем серию БЭСМ.</p></div><a class="slink" href="https://computer-museum.ru" target="_blank">Источник: Виртуальный компьютерный музей ↗</a></div>
-        <div class="card"><div><span class="badge">Отечественная школа (СССР)</span><h3>И. С. Брук и Б. И. Рамеев</h3><p>В 1948 году получили первое в СССР авторское свидетельство на изобретение цифровой электронной вычислительной машины (М-1).</p></div><a class="slink" href="https://kommersant.ru" target="_blank">Источник: Спецпроект «Коммерсантъ» ↗</a></div>
-        <div class="card"><div><span class="badge">Троичная логика (1958 г.)</span><h3>Николай Петрович Брусенцов</h3><p>Создал в МГУ уникальную ЭВМ <strong>«Сетунь»</strong> — единственную в мире серийную машину, работавшую на троичной логике.</p></div><a class="slink" href="https://narod.ru" target="_blank">Источник: Виртуальный музей информатики ↗</a></div>
-        <div class="card"><div><span class="badge">Кибернетика и мини-ЭВМ</span><h3>Виктор Михайлович Глушков</h3><p>Автор проекта сети ОГАС и серии мини-ЭВМ «МИР» с экранным интерфейсом — прообразов персональных компьютеров.</p></div><a class="slink" href="https://computer-museum.ru" target="_blank">Источник: Виртуальный компьютерный музей ↗</a></div>
+    <section id="sci" class="tab-page" aria-labelledby="sci-title" hidden>
+      <div class="section">
+        <h1 id="sci-title">3. Учёные и изобретатели</h1>
+        <p class="desc">
+          Люди, чьи идеи и разработки повлияли на развитие вычислительной
+          техники и информатики.
+        </p>
+
+        <div class="scientist-list">
+          <article class="scientist">
+            <h3>Блез Паскаль</h3>
+            <p>
+              Создал одну из первых механических суммирующих машин —
+              Паскалину. Она помогала выполнять сложение и вычитание.
+            </p>
+          </article>
+
+          <article class="scientist">
+            <h3>Готфрид Вильгельм Лейбниц</h3>
+            <p>
+              Развивал механические вычислители, исследовал двоичную систему
+              счисления и внёс вклад в развитие математической логики.
+            </p>
+          </article>
+
+          <article class="scientist">
+            <h3>Чарльз Бэббидж</h3>
+            <p>
+              Разработал проекты разностной и аналитической машин.
+              Его идеи включали отдельные устройства для хранения
+              и обработки данных.
+            </p>
+          </article>
+
+          <article class="scientist">
+            <h3>Ада Лавлейс</h3>
+            <p>
+              Подготовила подробные заметки об аналитической машине
+              Бэббиджа и описала алгоритм для вычислений на ней.
+            </p>
+          </article>
+
+          <article class="scientist">
+            <h3>Алан Тьюринг</h3>
+            <p>
+              Сформулировал важные идеи теории вычислений. Абстрактная
+              машина Тьюринга помогает изучать, какие задачи могут
+              решать алгоритмы.
+            </p>
+          </article>
+
+          <article class="scientist">
+            <h3>Конрад Цузе</h3>
+            <p>
+              Создал серию вычислительных машин, включая Z3 — программируемую
+              электромеханическую машину, построенную в 1941 году.
+            </p>
+          </article>
+        </div>
       </div>
-      <div class="next-bar"><button class="btn" onclick="openTab('lib')">Далее: Источники →</button></div>
     </section>
-  </div>
 
-  <div id="lib" class="tab-page">
-    <section class="sec">
-      <h2>4. Библиотека использованных источников</h2>
-      <p class="desc">Проверенные статьи, музеи и образовательные порталы, использованные в проекте.</p>
-      <div class="lib-item"><div><h4>1. Виртуальный компьютерный музей — С. А. Лебедев и МЭСМ</h4><p>История создания первой цифровой ЭВМ в СССР и Европе.</p></div><a class="lbtn" href="https://computer-museum.ru" target="_blank">Открыть ↗</a></div>
-      <div class="lib-item"><div><h4>2. Портал «Изучи интернет — управляй им!»</h4><p>Хронологический обзор четырёх этапов развития вычислительной техники.</p></div><a class="lbtn" href="https://xn----7sbikand4bbyfwe.xn--p1ai" target="_blank">Открыть ↗</a></div>
-      <div class="lib-item"><div><h4>3. Справочник YoungLinux — Поколения компьютеров</h4><p>Характеристика элементной базы и архитектуры с I по V поколение.</p></div><a class="lbtn" href="https://younglinux.info" target="_blank">Открыть ↗</a></div>
-      <div class="lib-item"><div><h4>4. Ресурс Prog-CPP — История развития ВТ</h4><p>Систематизация открытий в области вычислительных машин.</p></div><a class="lbtn" href="https://prog-cpp.ru" target="_blank">Открыть ↗</a></div>
-      <div class="lib-item"><div><h4>5. ЯКласс — Вычислительная техника XVII–XIX вв.</h4><p>Машины Б. Паскаля, Г. Лейбница и Ч. Бэббиджа.</p></div><a class="lbtn" href="https://yaklass.ru" target="_blank">Открыть ↗</a></div>
-      <div class="lib-item"><div><h4>6. Препринт ИПМ им. М. В. Келдыша РАН</h4><p>Научная публикация об Аналитической машине Бэббиджа и Аде Лавлейс.</p></div><a class="lbtn" href="https://keldysh.ru" target="_blank">Открыть PDF ↗</a></div>
-      <div class="next-bar"><button class="btn" onclick="openTab('quiz')">Далее: Пройти тест →</button></div>
-    </section>
-  </div>
+    <section id="lib" class="tab-page" aria-labelledby="lib-title" hidden>
+      <div class="section">
+        <h1 id="lib-title">4. Источники</h1>
+        <p class="desc">
+          Дополнительные материалы для проверки фактов и знакомства
+          с историей вычислительной техники.
+        </p>
 
-  <div id="quiz" class="tab-page">
-    <section class="sec">
-      <h2>5. Проверь себя: интерактивный тест</h2>
-      <p class="desc">Ответьте на 7 контрольных вопросов по материалам библиотеки.</p>
-      <div class="qbox">
-        <div class="qitem"><div class="qtitle">1. Кто считается первым программистом в истории?</div><div class="opts"><label><input type="radio" name="q1" value="0"> Блез Паскаль</label><label><input type="radio" name="q1" value="1"> Ада Лавлейс</label><label><input type="radio" name="q1" value="0"> Джон фон Нейман</label></div></div>
-        <div class="qitem"><div class="qtitle">2. Элементная база ЭВМ I поколения:</div><div class="opts"><label><input type="radio" name="q2" value="1"> Электронные вакуумные лампы</label><label><input type="radio" name="q2" value="0"> Транзисторы</label><label><input type="radio" name="q2" value="0"> Микропроцессоры</label></div></div>
-        <div class="qitem"><div class="qtitle">3. Первая ЭВМ в СССР и континентальной Европе (1950 г.):</div><div class="opts"><label><input type="radio" name="q3" value="0"> «Сетунь»</label><label><input type="radio" name="q3" value="1"> МЭСМ</label><label><input type="radio" name="q3" value="0"> ENIAC</label></div></div>
-        <div class="qitem"><div class="qtitle">4. Элементная база компьютеров II поколения:</div><div class="opts"><label><input type="radio" name="q4" value="0"> Интегральные схемы</label><label><input type="radio" name="q4" value="1"> Полупроводниковые транзисторы</label><label><input type="radio" name="q4" value="0"> Реле</label></div></div>
-        <div class="qitem"><div class="qtitle">5. К какому поколению относятся современные ПК?</div><div class="opts"><label><input type="radio" name="q5" value="0"> Ко II поколению</label><label><input type="radio" name="q5" value="0"> К III поколению</label><label><input type="radio" name="q5" value="1"> К IV поколению</label></div></div>
-        <div class="qitem"><div class="qtitle">6. Кто в 1673 г. создал арифмометр и описал двоичную систему?</div><div class="opts"><label><input type="radio" name="q6" value="1"> Готфрид Вильгельм Лейбниц</label><label><input type="radio" name="q6" value="0"> Алан Тьюринг</label><label><input type="radio" name="q6" value="0"> Герман Холлерит</label></div></div>
-        <div class="qitem"><div class="qtitle">7. Какая советская ЭВМ работала на троичной логике?</div><div class="opts"><label><input type="radio" name="q7" value="0"> БЭСМ-6</label><label><input type="radio" name="q7" value="1"> «Сетунь»</label><label><input type="radio" name="q7" value="0"> «Минск-22»</label></div></div>
-        <button class="btn" onclick="checkQuiz()">Проверить ответы</button>
-        <div id="qres"></div>
+        <ol class="sources-list">
+          <li>
+            <a href="https://www.britannica.com/technology/abacus"
+               target="_blank" rel="noopener noreferrer">
+              Encyclopaedia Britannica: абак
+            </a>
+          </li>
+          <li>
+            <a href="https://www.britannica.com/technology/Pascaline"
+               target="_blank" rel="noopener noreferrer">
+              Encyclopaedia Britannica: Паскалина
+            </a>
+          </li>
+          <li>
+            <a href="https://www.sciencemuseum.org.uk/objects-and-stories/technology/charles-babbage-and-computer"
+               target="_blank" rel="noopener noreferrer">
+              Science Museum: Чарльз Бэббидж и компьютер
+            </a>
+          </li>
+          <li>
+            <a href="https://www.computerhistory.org/timeline/"
+               target="_blank" rel="noopener noreferrer">
+              Computer History Museum: хронология
+            </a>
+          </li>
+          <li>
+            <a href="https://www.ibm.com/history/eniac"
+               target="_blank" rel="noopener noreferrer">
+              IBM: история ENIAC
+            </a>
+          </li>
+          <li>
+            <a href="https://www.computerhistory.org/revolution/birth-of-the-computer/"
+               target="_blank" rel="noopener noreferrer">
+              Computer History Museum: рождение компьютера
+            </a>
+          </li>
+        </ol>
       </div>
     </section>
-  </div>
-</main>
 
-<footer>Индивидуальный проект по информатике • 10 класс • Тема: «История вычислительной техники и информатики»</footer>
-<script src="script.js"></script>
-</body>
-</html>
+    <section id="quiz" class="tab-page" aria-labelledby="quiz-title" hidden>
+      <div class="section">
+        <h1 id="quiz-title">5. Проверьте свои знания</h1>
+        <p class="desc">
+          Выберите один вариант ответа в каждом вопросе, затем нажмите
+          «Проверить ответы».
+        </p>
+
+        <form id="quiz-form" class="quiz-form">
+          <fieldset class="question" data-answer="паскаль">
+            <legend>1. Кто создал Паскалину?</legend>
+            <label class="answer">
+              <input type="radio" name="q1" value="бэббидж">
+              Чарльз Бэббидж
+            </label>
+            <label class="answer">
+              <input type="radio" name="q1" value="паскаль">
+              Блез Паскаль
+            </label>
+            <label class="answer">
+              <input type="radio" name="q1" value="холлерит">
+              Герман Холлерит
+            </label>
+          </fieldset>
+
+          <fieldset class="question" data-answer="аналитическая">
+            <legend>2. Как назывался проект машины Чарльза Бэббиджа?</legend>
+            <label class="answer">
+              <input type="radio" name="q2" value="табулятор">
+              Табулятор
+            </label>
+            <label class="answer">
+              <input type="radio" name="q2" value="аналитическая">
+              Аналитическая машина
+            </label>
+            <label class="answer">
+              <input type="radio" name="q2" value="паскалина">
+              Паскалина
+            </label>
+          </fieldset>
+
+          <fieldset class="question" data-answer="лавлейс">
+            <legend>3. Кто написала алгоритм для аналитической машины?</legend>
+            <label class="answer">
+              <input type="radio" name="q3" value="лавлейс">
+              Ада Лавлейс
+            </label>
+            <label class="answer">
+              <input type="radio" name="q3" value="кюри">
+              Мария Кюри
+            </label>
+            <label class="answer">
+              <input type="radio" name="q3" value="джонсон">
+              Кэтрин Джонсон
+            </label>
+          </fieldset>
+
+          <fieldset class="question" data-answer="лампы">
+            <legend>4. Какая элементная база характерна для первого поколения ЭВМ?</legend>
+            <label class="answer">
+              <input type="radio" name="q4" value="транзисторы">
+              Транзисторы
+            </label>
+            <label class="answer">
+              <input type="radio" name="q4" value="лампы">
+              Электронные лампы
+            </label>
+            <label class="answer">
+              <input type="radio" name="q4" value="микропроцессоры">
+              Микропроцессоры
+            </label>
+          </fieldset>
+
+          <fieldset class="question" data-answer="холлерит">
+            <legend>5. Кто применил табулятор для обработки переписи населения США?</legend>
+            <label class="answer">
+              <input type="radio" name="q5" value="тюринг">
+              Алан Тьюринг
+            </label>
+            <label class="answer">
+              <input type="radio" name="q5" value="холлерит">
+              Герман Холлерит
+            </label>
+            <label class="answer">
+              <input type="radio" name="q5" value="паскаль">
+              Блез Паскаль
+            </label>
+          </fieldset>
+
+          <fieldset class="question" data-answer="цуze">
+            <legend>6. Кто создал программируемую машину Z3?</legend>
+            <label class="answer">
+              <input type="radio" name="q6" value="цуze">
+              Конрад Цузе
+            </label>
+            <label class="answer">
+              <input type="radio" name="q6" value="бэббидж">
+              Чарльз Бэббидж
+            </label>
+            <label class="answer">
+              <input type="radio" name="q6" value="лейбниц">
+              Готфрид Лейбниц
+            </label>
+          </fieldset>
+
+          <fieldset class="question" data-answer="микропроцессор">
+            <legend>7. С чем связано четвёртое поколение ЭВМ в учебной классификации?</legend>
+            <label class="answer">
+              <input type="radio" name="q7" value="лампы">
+              С электронными лампами
+            </label>
+            <label class="answer">
+              <input type="radio" name="q7" value="микропроцессор">
+              С микропроцессорами
+            </label>
+            <label class="answer">
+              <input type="radio" name="q7" value="абак">
+              С абаками
+            </label>
+          </fieldset>
+
+          <div>
+            <button class="btn" type="submit">Проверить ответы</button>
+            <button class="btn" type="reset">Сбросить</button>
+            <p id="quiz-result" class="quiz-result" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Учебный материал по истории вычислительной техники
+  </footer>
